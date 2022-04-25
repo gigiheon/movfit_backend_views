@@ -512,7 +512,7 @@ import {
   delMovement,
   addMovement,
   updateMovement,
-  exportMovement,
+  exportMovement
 } from "@/api/micowell/movement";
 
 export default {
@@ -557,7 +557,7 @@ export default {
         title: null,
         status: null,
         isVip: null,
-        createTime: null,
+        createTime: null
       },
       auxiliaryExercise: [],
       // 表单参数

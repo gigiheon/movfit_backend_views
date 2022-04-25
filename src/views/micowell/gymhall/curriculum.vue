@@ -494,7 +494,7 @@ export default {
     "gym_public_private",
     "gym_difficulty_level",
     "gym_curriculum_type",
-    "gym_motion_category",
+    "gym_motion_category"
   ],
   data() {
     return {
@@ -554,21 +554,21 @@ export default {
       // 表单校验
       rules: {
         motionCategory: [
-          { required: true, message: "请选择运动类型", trigger: "blur" },
+          { required: true, message: "请选择运动类型", trigger: "blur" }
         ],
         curriculumTitle: [
-          { required: true, message: "请输入课程标题", trigger: "blur" },
+          { required: true, message: "请输入课程标题", trigger: "blur" }
         ],
         curriculumContent: [
-          { required: true, message: "请输入课程描述", trigger: "blur" },
+          { required: true, message: "请输入课程描述", trigger: "blur" }
         ],
         physicalPosition: [
-          { required: true, message: "请选择锻炼部位", trigger: "blur" },
-        ],
+          { required: true, message: "请选择锻炼部位", trigger: "blur" }
+        ]
       },
       dateRange: [],
       AuxiliaryCategory: [],
-      SelectCateParId: [],
+      SelectCateParId: []
     };
   },
   created() {
