@@ -58,6 +58,7 @@
 
 <script>
 import { getToken } from "@/utils/auth";
+// import { config } from 'vue/types/umd';
 
 export default {
   name: "FileUpload",
@@ -88,7 +89,8 @@ export default {
   data() {
     return {
       baseUrl: "http://img.onemicowell.com/",
-      uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片、视频服务器地址
+      // uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片、视频服务器地址
+      uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/uploadDbMultipartFile", // 上传的文件服务器地址
       headers: {
         Authorization: "Bearer " + getToken(),
       },
@@ -131,12 +133,23 @@ export default {
   },
   methods: {
     // 上传前校检格式和大小
+    // abc(file){
+    //   console.log("eeeee",URL.createObjectURL(file.row));
+
+    
+    //   // let url = null;
+    //   // const binaryData = [];
+    //   // binaryData.push(blob);
+    //   // url = window.URL.createObjectURL(new Blob(binaryData,{type:'application/pdf;chartset=UTF-8'}));
+    //   // console.log("path",url);
+    //   return;
+    // },
     handleBeforeUpload(file) {
       // 校检文件类型
       if (this.fileType) {
         let fileExtension = "";
         if (file.name.lastIndexOf(".") > -1) {
-          fileExtension = file.name.slice(file.name.lastIndexOf(".") + 1);
+          console.log(fileExtension);
         }
         const isTypeOk = this.fileType.some((type) => {
           if (file.type.indexOf(type) > -1) return true;
