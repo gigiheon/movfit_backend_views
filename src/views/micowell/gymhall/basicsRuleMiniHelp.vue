@@ -1,14 +1,19 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="规则key" prop="ruleKey">
-        <el-input
+      <el-form-item label="问题类型" prop="ruleKey">
+        <el-select
           v-model="queryParams.ruleKey"
-          placeholder="请输入规则key"
+          placeholder="问题类型"
           clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
+        >
+          <el-option
+            v-for="dict in dict.type.gym_question_type"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          ></el-option>
+        </el-select>
       </el-form-item>
       <el-form-item label="排序" prop="sort">
         <el-input
@@ -90,7 +95,15 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="编号" align="center" prop="id" />
       <el-table-column label="标题" align="center" prop="title" />
-      <el-table-column label="内容类型" align="center" prop="ruleKey" />
+      <el-table-column label="问题类型" align="center" prop="ruleKey">
+        <template slot-scope="scope">
+          <dict-tag
+            :options="dict.type.gym_question_type"
+            :value="scope.row.ruleKey"
+            
+          />
+        </template>
+      </el-table-column>
       <el-table-column label="排序" align="center" prop="sort" />
       <!-- <el-table-column label="内容" align="center" prop="content" /> -->
       <el-table-column label="上线状态" align="center" prop="state" />
@@ -132,9 +145,20 @@
         <el-form-item label="英文标题" prop="titleEn">
           <el-input v-model="form.titleEn" type="textarea" placeholder="请输入英文标题" />
         </el-form-item>
-        <el-form-item label="规则key" prop="ruleKey">
-          <el-input v-model="form.ruleKey" placeholder="请输入内容类型" />
-        </el-form-item>
+        <el-form-item label="问题类型" prop="ruleKey">
+        <el-select
+          v-model="form.ruleKey"
+          placeholder="问题类型"
+          clearable
+        >
+          <el-option
+            v-for="dict in dict.type.gym_question_type"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          ></el-option>
+        </el-select>
+      </el-form-item>
         <el-form-item label="排序" prop="sort">
           <el-input v-model="form.sort" placeholder="请输入排序" />
         </el-form-item>
@@ -166,6 +190,9 @@ import { listBasicsRuleMiniHelp, getBasicsRuleMiniHelp, delBasicsRuleMiniHelp, a
 
 export default {
   name: "BasicsRuleMiniHelp",
+  dicts: [
+    "gym_question_type"
+  ],
   data() {
     return {
       // 遮罩层
@@ -259,7 +286,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加便携式帮助中心";
+      this.title = "添加";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -268,7 +295,7 @@ export default {
       getBasicsRuleMiniHelp(id).then(response => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改便携式帮助中心";
+        this.title = "修改";
       });
     },
     /** 提交按钮 */
@@ -294,7 +321,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除便携式帮助中心编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除编号为"' + ids + '"的数据项？').then(function() {
         return delBasicsRuleMiniHelp(ids);
       }).then(() => {
         this.getList();
@@ -304,7 +331,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$modal.confirm('是否确认导出所有便携式帮助中心数据项？').then(() => {
+      this.$modal.confirm('是否确认导出所有数据项？').then(() => {
         this.exportLoading = true;
         return exportBasicsRuleMiniHelp(queryParams);
       }).then(response => {

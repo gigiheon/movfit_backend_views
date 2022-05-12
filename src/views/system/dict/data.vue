@@ -92,6 +92,12 @@
           <el-tag v-else :type="scope.row.listClass == 'primary' ? '' : scope.row.listClass">{{scope.row.dictLabel}}</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="字典标签英文" align="center" prop="dictLabelEn">
+        <template slot-scope="scope">
+          <span v-if="scope.row.listClass == '' || scope.row.listClass == 'default'">{{scope.row.dictLabelEn}}</span>
+          <el-tag v-else :type="scope.row.listClass == 'primary' ? '' : scope.row.listClass">{{scope.row.dictLabelEn}}</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="字典键值" align="center" prop="dictValue" />
       <el-table-column label="字典排序" align="center" prop="dictSort" />
       <el-table-column label="状态" align="center" prop="status">
@@ -141,6 +147,9 @@
         </el-form-item>
         <el-form-item label="数据标签" prop="dictLabel">
           <el-input v-model="form.dictLabel" placeholder="请输入数据标签" />
+        </el-form-item>
+        <el-form-item label="数据英文标签" prop="dictLabelEn">
+          <el-input v-model="form.dictLabelEn" placeholder="请输入数据英文标签" />
         </el-form-item>
         <el-form-item label="数据键值" prop="dictValue">
           <el-input v-model="form.dictValue" placeholder="请输入数据键值" />
@@ -305,6 +314,7 @@ export default {
       this.form = {
         dictCode: undefined,
         dictLabel: undefined,
+        dictLabelEn: undefined,
         dictValue: undefined,
         cssClass: undefined,
         listClass: 'default',
