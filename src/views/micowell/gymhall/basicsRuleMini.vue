@@ -1,6 +1,12 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="规则key" prop="ruleKey">
         <el-input
           v-model="queryParams.ruleKey"
@@ -20,8 +26,16 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
+          >重置</el-button
+        >
       </el-form-item>
     </el-form>
 
@@ -34,7 +48,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['gymhall:basicsRuleMini:add']"
-        >新增</el-button>
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -45,7 +60,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['gymhall:basicsRuleMini:edit']"
-        >修改</el-button>
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -56,7 +72,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['gymhall:basicsRuleMini:remove']"
-        >删除</el-button>
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -67,19 +84,31 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['gymhall:basicsRuleMini:export']"
-        >导出</el-button>
+          >导出</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="basicsRuleMiniList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="basicsRuleMiniList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="内容" align="center" prop="id" />
       <el-table-column label="标题" align="center" prop="title" />
       <el-table-column label="规则key" align="center" prop="ruleKey" />
       <el-table-column label="排序" align="center" prop="sort" />
       <!-- <el-table-column label="内容" align="center" prop="content" /> -->
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -87,20 +116,22 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['gymhall:basicsRuleMini:edit']"
-          >修改</el-button>
+            >修改</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['gymhall:basicsRuleMini:remove']"
-          >删除</el-button>
+            >删除</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -111,10 +142,18 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" type="textarea" placeholder="请输入内容" />
+          <el-input
+            v-model="form.title"
+            type="textarea"
+            placeholder="请输入内容"
+          />
         </el-form-item>
         <el-form-item label="英文标题" prop="titleEn">
-          <el-input v-model="form.titleEn" type="textarea" placeholder="请输入内容" />
+          <el-input
+            v-model="form.titleEn"
+            type="textarea"
+            placeholder="请输入内容"
+          />
         </el-form-item>
         <el-form-item label="规则key" prop="ruleKey">
           <el-input v-model="form.ruleKey" placeholder="请输入规则key" />
@@ -122,11 +161,24 @@
         <el-form-item label="排序" prop="sort">
           <el-input v-model="form.sort" placeholder="请输入排序" />
         </el-form-item>
-        <el-form-item label="内容">
-          <editor v-model="form.content" :min-height="192"/>
+         <el-form-item label="输入类型">
+          <el-select v-model="showTxt" placeholder="请选择输入类型">
+            <el-option label="普通文本" :value="false"></el-option>
+            <el-option label="自带html" :value="true"></el-option>
+          </el-select>
         </el-form-item>
-        <el-form-item label="英文内容">
-          <editor v-model="form.contentEn" :min-height="192"/>
+         <el-form-item label="内容" v-if="showTxt">
+          <el-input v-model="form.content" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="内容" v-else>
+          <editor v-model="form.content" :min-height="192" />
+        </el-form-item>
+        <el-form-item label="英文内容" v-if="showTxt">
+          <el-input v-model="form.contentEn" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="英文内容" v-else>
+          <editor v-model="form.contentEn" :min-height="192" />
+          
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -137,8 +189,17 @@
   </div>
 </template>
 
+
+
 <script>
-import { listBasicsRuleMini, getBasicsRuleMini, delBasicsRuleMini, addBasicsRuleMini, updateBasicsRuleMini, exportBasicsRuleMini } from "@/api/micowell/basicsRuleMini";
+import {
+  listBasicsRuleMini,
+  getBasicsRuleMini,
+  delBasicsRuleMini,
+  addBasicsRuleMini,
+  updateBasicsRuleMini,
+  exportBasicsRuleMini,
+} from "@/api/micowell/basicsRuleMini";
 
 export default {
   name: "BasicsRuleMini",
@@ -164,6 +225,7 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      showTxt: false,
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -171,13 +233,12 @@ export default {
         title: null,
         ruleKey: null,
         sort: null,
-        content: null
+        content: null,
       },
       // 表单参数
       form: {},
       // 表单校验
-      rules: {
-      }
+      rules: {},
     };
   },
   created() {
@@ -187,7 +248,7 @@ export default {
     /** 查询便携式基础规则列表 */
     getList() {
       this.loading = true;
-      listBasicsRuleMini(this.queryParams).then(response => {
+      listBasicsRuleMini(this.queryParams).then((response) => {
         this.basicsRuleMiniList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -207,7 +268,7 @@ export default {
         ruleKey: null,
         sort: null,
         content: null,
-        contentEn: null
+        contentEn: null,
       };
       this.resetForm("form");
     },
@@ -223,9 +284,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -236,8 +297,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const id = row.id || this.ids
-      getBasicsRuleMini(id).then(response => {
+      const id = row.id || this.ids;
+      getBasicsRuleMini(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改便携式基础规则";
@@ -245,16 +306,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.id != null) {
-            updateBasicsRuleMini(this.form).then(response => {
+            updateBasicsRuleMini(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addBasicsRuleMini(this.form).then(response => {
+            addBasicsRuleMini(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -266,24 +327,32 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除便携式基础规则编号为"' + ids + '"的数据项？').then(function() {
-        return delBasicsRuleMini(ids);
-      }).then(() => {
-        this.getList();
-        this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      this.$modal
+        .confirm('是否确认删除便携式基础规则编号为"' + ids + '"的数据项？')
+        .then(function () {
+          return delBasicsRuleMini(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => {});
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$modal.confirm('是否确认导出所有便携式基础规则数据项？').then(() => {
-        this.exportLoading = true;
-        return exportBasicsRuleMini(queryParams);
-      }).then(response => {
-        this.$download.name(response.msg);
-        this.exportLoading = false;
-      }).catch(() => {});
-    }
-  }
+      this.$modal
+        .confirm("是否确认导出所有便携式基础规则数据项？")
+        .then(() => {
+          this.exportLoading = true;
+          return exportBasicsRuleMini(queryParams);
+        })
+        .then((response) => {
+          this.$download.name(response.msg);
+          this.exportLoading = false;
+        })
+        .catch(() => {});
+    },
+  },
 };
 </script>

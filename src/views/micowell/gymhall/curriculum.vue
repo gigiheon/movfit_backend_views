@@ -7,7 +7,6 @@
       v-show="showSearch"
       label-width="68px"
     >
-    
       <el-form-item label="运动类型" prop="motionCategory">
         <el-select
           v-model="queryParams.motionCategory"
@@ -22,6 +21,12 @@
           ></el-option>
         </el-select>
       </el-form-item>
+      <el-form-item label="课程类型">
+          <el-select v-model="queryParams.curriculumType" placeholder="请选择课程类型">
+            <el-option label="普通课程" value="0"></el-option>
+            <el-option label="计划课程" value="1"></el-option>
+          </el-select>
+        </el-form-item>
       <el-form-item label="创建用户" prop="createUser">
         <el-input
           v-model="queryParams.createUser"
@@ -85,7 +90,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
-       <el-date-picker
+        <el-date-picker
           v-model="dateRange"
           size="small"
           style="width: 240px"
@@ -96,9 +101,9 @@
           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
-      <el-form-item label="难度等级" prop="cLevel">
+      <el-form-item label="难度等级" prop="clevel">
         <el-select
-          v-model="queryParams.cLevel"
+          v-model="queryParams.clevel"
           placeholder="请选择难度等级"
           clearable
           size="small"
@@ -111,9 +116,9 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="公or私" prop="cType">
+      <el-form-item label="公or私" prop="ctype">
         <el-select
-          v-model="queryParams.cType"
+          v-model="queryParams.ctype"
           placeholder="请选择公共or私有"
           clearable
           size="small"
@@ -201,11 +206,11 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <!-- <el-table-column label="id" align="center" prop="id" /> -->
-      <el-table-column label="公or私" align="center" prop="cType">
+      <el-table-column label="公or私" align="center" prop="ctype">
         <template slot-scope="scope">
           <dict-tag
             :options="dict.type.gym_public_private"
-            :value="scope.row.cType"
+            :value="scope.row.ctype"
           />
         </template>
       </el-table-column>
@@ -219,8 +224,16 @@
       </el-table-column>
       <!-- <el-table-column label="创建用户" align="center" prop="createUser" /> -->
       <el-table-column label="课程名称" align="center" prop="curriculumTitle" />
-      <el-table-column label="锻炼部位" align="center" prop="physicalPosition"/>
-      <el-table-column label="辅助锻炼" align="center" prop="auxiliaryExercise"/>
+      <el-table-column
+        label="锻炼部位"
+        align="center"
+        prop="physicalPosition"
+      />
+      <el-table-column
+        label="辅助锻炼"
+        align="center"
+        prop="auxiliaryExercise"
+      />
       <el-table-column
         :show-overflow-tooltip="true"
         label="课程描述"
@@ -267,11 +280,11 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="难度等级" align="center" prop="cLevel">
+      <el-table-column label="难度等级" align="center" prop="clevel">
         <template slot-scope="scope">
           <dict-tag
             :options="dict.type.gym_difficulty_level"
-            :value="scope.row.cLevel"
+            :value="scope.row.clevel"
           />
         </template>
       </el-table-column>
@@ -328,7 +341,12 @@
             ></el-option>
           </el-select>
         </el-form-item>
-
+        <el-form-item label="课程类型">
+          <el-select v-model="form.curriculumType" placeholder="请选择课程类型">
+            <el-option label="普通课程" value="0"></el-option>
+            <el-option label="计划课程" value="1"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="课程名称" prop="curriculumTitle">
           <el-input
             v-model="form.curriculumTitle"
@@ -369,7 +387,7 @@
           </el-select>
         </el-form-item> -->
         <el-form-item label="课程封面图" prop="curriculumCover">
-          <imageUpload v-model="form.curriculumCover"  :limit="1"/>
+          <imageUpload v-model="form.curriculumCover" :limit="1" />
           <!-- physical_position -->
         </el-form-item>
         <el-form-item label="时长" prop="duration">
@@ -412,9 +430,9 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="难度等级" prop="cLevel">
+        <el-form-item label="难度等级" prop="clevel">
           <el-select
-            v-model="form.cLevel"
+            v-model="form.clevel"
             clearable
             placeholder="请选择难度等级"
           >
@@ -426,9 +444,9 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="公or私" prop="cType">
+        <el-form-item label="公or私" prop="ctype">
           <el-select
-            v-model="form.cType"
+            v-model="form.ctype"
             clearable
             placeholder="请选择公共or私有"
           >
@@ -447,25 +465,43 @@
           <el-input v-model="form.introduce" placeholder="请输入课程介绍" />
         </el-form-item>
         <el-form-item label="课程英文介绍" prop="introduceEn">
-          <el-input v-model="form.introduceEn" placeholder="请输入课程英文介绍" />
+          <el-input
+            v-model="form.introduceEn"
+            placeholder="请输入课程英文介绍"
+          />
         </el-form-item>
         <el-form-item label="适用人群" prop="applicablePeople">
-          <el-input v-model="form.applicablePeople" placeholder="请输入适用人群" />
+          <el-input
+            v-model="form.applicablePeople"
+            placeholder="请输入适用人群"
+          />
         </el-form-item>
         <el-form-item label="英文适用人群" prop="applicablePeopleEn">
-          <el-input v-model="form.applicablePeopleEn" placeholder="请输入英文适用人群" />
+          <el-input
+            v-model="form.applicablePeopleEn"
+            placeholder="请输入英文适用人群"
+          />
         </el-form-item>
         <el-form-item label="练前准备" prop="movementPreparation">
-          <el-input v-model="form.movementPreparation" placeholder="请输入练前准备" />
+          <el-input
+            v-model="form.movementPreparation"
+            placeholder="请输入练前准备"
+          />
         </el-form-item>
         <el-form-item label="英文练前准备" prop="movementPreparationEn">
-          <el-input v-model="form.movementPreparationEn" placeholder="请输入英文练前准备" />
+          <el-input
+            v-model="form.movementPreparationEn"
+            placeholder="请输入英文练前准备"
+          />
         </el-form-item>
         <el-form-item label="禁忌人群" prop="tabooCrowd">
           <el-input v-model="form.tabooCrowd" placeholder="请输入禁忌人群" />
         </el-form-item>
         <el-form-item label="英文禁忌人群" prop="tabooCrowdEn">
-          <el-input v-model="form.tabooCrowdEn" placeholder="请输入英文禁忌人群" />
+          <el-input
+            v-model="form.tabooCrowdEn"
+            placeholder="请输入英文禁忌人群"
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -494,7 +530,7 @@ export default {
     "gym_public_private",
     "gym_difficulty_level",
     "gym_curriculum_type",
-    "gym_motion_category"
+    "gym_motion_category",
   ],
   data() {
     return {
@@ -537,8 +573,8 @@ export default {
         curriculumStatus: null,
         physicalPosition: null,
         auxiliaryExercise: null,
-        cLevel: null,
-        cType: null,
+        clevel: null,
+        ctype: null,
         sort: null,
         studyNum: null,
         studyStatus: null,
@@ -547,28 +583,34 @@ export default {
         movementPreparation: null,
         tabooCrowd: null,
         type: null,
-        showType: null
+        showType: null,
       },
       // 表单参数
       form: {},
       // 表单校验
       rules: {
         motionCategory: [
-          { required: true, message: "请选择运动类型", trigger: "blur" }
+          { required: true, message: "请选择运动类型", trigger: "blur" },
         ],
         curriculumTitle: [
-          { required: true, message: "请输入课程标题", trigger: "blur" }
+          { required: true, message: "请输入课程标题", trigger: "blur" },
         ],
         curriculumContent: [
-          { required: true, message: "请输入课程描述", trigger: "blur" }
+          { required: true, message: "请输入课程描述", trigger: "blur" },
         ],
         physicalPosition: [
-          { required: true, message: "请选择锻炼部位", trigger: "blur" }
-        ]
+          { required: true, message: "请选择锻炼部位", trigger: "blur" },
+        ],
+        // weekList: [
+        //   { required: true, message: "请选择课程周期", trigger: "blur" },
+        // ],
+        curriculumType: [
+          { required: true, message: "请选择课程类型", trigger: "blur" },
+        ],
       },
       dateRange: [],
       AuxiliaryCategory: [],
-      SelectCateParId: []
+      SelectCateParId: [],
     };
   },
   created() {
@@ -597,6 +639,7 @@ export default {
     // 取消按钮
     cancel() {
       this.open = false;
+      this.planOpen = false;
       this.reset();
     },
     // 表单重置
@@ -619,11 +662,11 @@ export default {
         curriculumStatus: "0",
         physicalPosition: null,
         auxiliaryExercise: null,
-        cLevel: null,
-        cType: null,
+        clevel: null,
+        ctype: null,
         sort: null,
         studyNum: null,
-        studyStatus: "0",
+        studyStatus: null,
         createTime: null,
         updateTime: null,
         introduce: null,
@@ -679,22 +722,24 @@ export default {
         this.title = "修改课程";
       });
     },
+     
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate((valid) => {
         if (valid) {
+          console.log("from",this.form);
           if (this.form.id != null) {
-            updateCurriculum(this.form).then((response) => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
+              updateCurriculum(this.form).then((response) => {
+                this.$modal.msgSuccess("修改成功");
+                this.open = false;
+                this.getList();
+              });
           } else {
-            addCurriculum(this.form).then((response) => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
+              addCurriculum(this.form).then((response) => {
+                this.$modal.msgSuccess("新增成功");
+                this.open = false;
+                this.getList();
+              });
           }
         }
       });
