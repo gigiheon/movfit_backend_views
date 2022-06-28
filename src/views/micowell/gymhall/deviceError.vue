@@ -7,7 +7,6 @@
             <el-option label="手动恢复" value="1" />
           </el-select>
         </el-form-item>
-      </el-form-item>
       <el-form-item label="异常名称" prop="name">
         <el-input
           v-model="queryParams.name"
