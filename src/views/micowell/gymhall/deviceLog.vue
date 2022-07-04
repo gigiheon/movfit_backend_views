@@ -30,10 +30,10 @@
           ></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item label="mac" prop="mac">
+      <el-form-item label="蓝牙名称" prop="blueTooth">
         <el-input
-          v-model="queryParams.mac"
-          placeholder="请输入物理地址"
+          v-model="queryParams.blueTooth"
+          placeholder="请输入蓝牙名称"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -150,7 +150,7 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="物理地址" align="center" prop="mac" />
+      <el-table-column label="蓝牙名称" align="center" prop="blueTooth" />
       <el-table-column label="左电机" align="center" prop="leftTime" />
       <el-table-column label="右电机" align="center" prop="rightTime" />
       <el-table-column label="日志类型" align="center" prop="logType">
@@ -229,8 +229,8 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="物理地址mac" prop="mac">
-          <el-input v-model="form.mac" placeholder="请输入物理地址mac" />
+        <el-form-item label="蓝牙名称blueTooth" prop="blueTooth">
+          <el-input v-model="form.blueTooth" placeholder="请输入蓝牙名称blueTooth" />
         </el-form-item>
         <el-form-item label="左电机运行时间" prop="leftTime">
           <el-input
@@ -309,7 +309,7 @@ export default {
         errorTime: null,
         errorId: null,
         errorType: null,
-        mac: null,
+        blueTooth: null,
         leftTime: null,
         rightTime: null,
         logType: null,
@@ -346,7 +346,7 @@ export default {
         errorId: null,
         errorType: null,
         createTime: null,
-        mac: null,
+        blueTooth: null,
         leftTime: null,
         rightTime: null,
         logType: null,
