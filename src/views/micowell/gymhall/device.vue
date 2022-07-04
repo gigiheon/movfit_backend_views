@@ -249,6 +249,15 @@ export default {
       form: {},
       // 表单校验
       rules: {
+        mac: [
+          { required: true, message: "请输入设备物理地址", trigger: "blur" },
+        ],
+        blueTooth: [
+          { required: true, message: "请输入设备蓝牙名称", trigger: "blur" },
+        ],
+        deviceId: [
+          { required: true, message: "请选择设备型号", trigger: "blur" },
+        ]
       }
     };
   },
