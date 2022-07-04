@@ -19,6 +19,15 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="蓝牙名称" prop="blueTooth">
+        <el-input
+          v-model="queryParams.blueTooth"
+          placeholder="请输入蓝牙名称"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="开始时间" prop="produceStartTime">
         <el-date-picker clearable size="small"
           v-model="queryParams.produceStartTime"
@@ -103,6 +112,7 @@
       <!-- <el-table-column label="设备表" align="center" prop="id" /> -->
       <el-table-column label="设备型号" align="center" prop="deviceId" />
       <el-table-column label="物理地址mac" align="center" prop="mac" />
+      <el-table-column label="蓝牙名称" align="center" prop="blueTooth" />
       <el-table-column label="生产时间" align="center" prop="produceTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.produceTime, '{y}-{m}-{d}') }}</span>
@@ -160,6 +170,9 @@
         </el-form-item>
         <el-form-item label="物理地址mac" prop="mac">
           <el-input v-model="form.mac" placeholder="请输入物理地址mac" />
+        </el-form-item>
+        <el-form-item label="蓝牙名称" prop="blueTooth">
+          <el-input v-model="form.blueTooth" placeholder="请输入蓝牙名称" />
         </el-form-item>
         <el-form-item label="生产时间" prop="produceTime">
           <el-date-picker clearable size="small"
@@ -229,7 +242,8 @@ export default {
         produceStartTime: null,
         status: null,
         addTime: null,
-        showType: null
+        showType: null,
+        blueTooth: null
       },
       // 表单参数
       form: {},
@@ -271,7 +285,8 @@ export default {
         status: "0",
         addTime: null,
         updateTime: null,
-        showType: null
+        showType: null,
+        blueTooth: null
       };
       this.resetForm("form");
     },
