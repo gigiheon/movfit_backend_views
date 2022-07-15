@@ -241,6 +241,8 @@
           <imageUpload v-model="form.cover" :limit="1" />
         </el-form-item>
         <el-form-item label="视频路径" prop="url">
+          <!-- <el-input v-model="form.url" placeholder="请输入视频路径" /> -->
+          
           <videoUpload v-model="form.url" />
         </el-form-item>
         <el-form-item label="类别" prop="category">
