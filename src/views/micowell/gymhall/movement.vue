@@ -75,7 +75,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <!-- <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="dateRange"
           size="small"
@@ -86,7 +86,7 @@
           start-placeholder="开始日期"
           end-placeholder="结束日期"
         ></el-date-picker>
-      </el-form-item>
+      </el-form-item> -->
       <!-- <el-form-item label="辅助锻炼部位" prop="queryGroup" label-width="100">
          <el-select
             v-model="queryGroup"
@@ -333,7 +333,7 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改课程动作对话框 -->
+    <!-- 添加或修改运动视频对话框 -->
     <el-dialog
       :title="title"
       :visible.sync="open"
@@ -541,7 +541,7 @@ export default {
       showSearch: true,
       // 总条数
       total: 0,
-      // 课程动作表格数据
+      // 运动视频表格数据
       movementList: [],
       // 日期范围
       dateRange: [],
@@ -597,7 +597,7 @@ export default {
     this.getList();
   },
   methods: {
-    /** 查询课程动作列表 */
+    /** 查询运动视频列表 */
     getList() {
       var baseUrl = process.env.VUE_APP_BASE_API;
       console.log(baseUrl);
@@ -680,7 +680,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加课程动作";
+      this.title = "添加运动视频";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -693,7 +693,7 @@ export default {
         value: row.auxiliaryExercise,
       });
         this.open = true;
-        this.title = "修改课程动作";
+        this.title = "修改运动视频";
       });
     },
     /** 提交按钮 */
@@ -724,7 +724,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除课程动作编号为"' + ids + '"的数据项？')
+        .confirm('是否确认删除运动视频编号为"' + ids + '"的数据项？')
         .then(function () {
           return delMovement(ids);
         })
@@ -738,7 +738,7 @@ export default {
     handleExport() {
       const queryParams = this.queryParams;
       this.$modal
-        .confirm("是否确认导出所有课程动作数据项？")
+        .confirm("是否确认导出所有运动视频数据项？")
         .then(() => {
           this.exportLoading = true;
           return exportMovement(queryParams);
