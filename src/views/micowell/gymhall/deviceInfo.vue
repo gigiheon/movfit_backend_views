@@ -290,7 +290,11 @@ export default {
       // 表单参数
       form: {},
       // 表单校验
-      rules: {},
+      rules: {
+        deviceId: [
+          { required: true, message: "请输入设备型号", trigger: "blur" },
+        ]
+      },
     };
   },
   created() {
