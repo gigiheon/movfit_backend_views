@@ -9,6 +9,14 @@ export function listDeviceLog(query) {
   })
 }
 
+// 查询设备总运行时间和累计错误
+export function getInfo(blueTooth) {
+  return request({
+    url: '/gymhall/deviceLog/getInfo/' + blueTooth,
+    method: 'get',
+  })
+} 
+
 // 查询设备日志详细
 export function getDeviceLog(id) {
   return request({

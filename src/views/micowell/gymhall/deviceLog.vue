@@ -115,6 +115,16 @@
           >导出</el-button
         >
       </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="warning"
+          plain
+          icon="el-icon-receiving"
+          size="mini"
+          @click="getDeviceInfo"
+          >查询统计数据</el-button
+        >
+      </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
@@ -137,11 +147,7 @@
           <span>{{ parseTime(scope.row.errorTime, "{y}-{m}-{d}") }}</span>
         </template>
       </el-table-column>
-      <el-table-column
-        label="错误编号"
-        align="center"
-        prop="errorId"
-      />
+      <el-table-column label="错误编号" align="center" prop="errorId" />
       <el-table-column label="异常类型" align="center" prop="errorType">
         <template slot-scope="scope">
           <dict-tag
@@ -153,6 +159,21 @@
       <el-table-column label="蓝牙名称" align="center" prop="blueTooth" />
       <el-table-column label="左电机" align="center" prop="leftTime" />
       <el-table-column label="右电机" align="center" prop="rightTime" />
+      <el-table-column
+        label="左电机温度"
+        align="center"
+        prop="leftTemperature"
+      />
+      <el-table-column
+        label="右电机温度"
+        align="center"
+        prop="rightTemperature"
+      />
+      <el-table-column
+        label="主板温度"
+        align="center"
+        prop="boardTemperature"
+      />
       <el-table-column label="日志类型" align="center" prop="logType">
         <template slot-scope="scope">
           <dict-tag
@@ -210,10 +231,7 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item label="错误编号" prop="errorId">
-          <el-input
-            v-model="form.errorId"
-            placeholder="请输入错误编号"
-          />
+          <el-input v-model="form.errorId" placeholder="请输入错误编号" />
         </el-form-item>
         <el-form-item label="异常类型" prop="errorType">
           <el-select
@@ -230,7 +248,10 @@
           </el-select>
         </el-form-item>
         <el-form-item label="蓝牙名称blueTooth" prop="blueTooth">
-          <el-input v-model="form.blueTooth" placeholder="请输入蓝牙名称blueTooth" />
+          <el-input
+            v-model="form.blueTooth"
+            placeholder="请输入蓝牙名称blueTooth"
+          />
         </el-form-item>
         <el-form-item label="左电机运行时间" prop="leftTime">
           <el-input
@@ -264,6 +285,34 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
+
+    <!-- 设备统计信息对话框 -->
+    <el-dialog
+      :title="title"
+      :visible.sync="deviceFlag"
+      width="500px"
+      append-to-body
+    >
+      <el-form
+        ref="deviceCount"
+        :model="deviceCount"
+        :rules="rules"
+        label-width="80px"
+      >
+        <el-form-item label="蓝牙名称" prop="blueTooth">
+          <el-input v-model="deviceCount.blueTooth" />
+        </el-form-item>
+        <el-form-item label="累计运行时间" prop="time">
+          <el-input v-model="deviceCount.time" />
+        </el-form-item>
+        <el-form-item label="出现错误数" prop="errorTime">
+          <el-input v-model="deviceCount.errorTime" />
+        </el-form-item>
+      </el-form>
+      <!-- <div slot="footer" class="dialog-footer">
+        <el-button @click="cancel2">取 消</el-button>
+      </div> -->
+    </el-dialog>
   </div>
 </template>
 
@@ -275,6 +324,7 @@ import {
   addDeviceLog,
   updateDeviceLog,
   exportDeviceLog,
+  getInfo,
 } from "@/api/micowell/deviceLog";
 
 export default {
@@ -286,6 +336,8 @@ export default {
       loading: true,
       // 导出遮罩层
       exportLoading: false,
+      deviceCount: {},
+      deviceFlag: false,
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -338,6 +390,10 @@ export default {
       this.open = false;
       this.reset();
     },
+    cancel2() {
+      this.deviceFlag = false;
+      this.deviceCount = {};
+    },
     // 表单重置
     reset() {
       this.form = {
@@ -384,6 +440,28 @@ export default {
         this.open = true;
         this.title = "修改设备日志";
       });
+    },
+    /** 获取统计数据 */
+    getDeviceInfo() {
+      const blueTooth = this.queryParams.blueTooth;
+      if(blueTooth != null && blueTooth != ''){
+        getInfo(blueTooth).then((response) => {
+        this.deviceCount = response.data;
+        this.deviceCount.time = this.getHMS(this.deviceCount.time);
+        this.deviceFlag = true;
+        this.title = "设备统计信息";
+      });
+      }else{
+        this.$modal.msg("请输入蓝牙名称");
+      }
+     
+    },
+    // 根据秒数转换成对应的时分秒
+    getHMS(time) {
+      const hour = parseInt(time / 3600) < 10 ? '0' + parseInt(time / 3600) : parseInt(time / 3600)
+      const min = parseInt(time % 3600 / 60) < 10 ? '0' + parseInt(time % 3600 / 60) : parseInt(time % 3600 / 60)
+      const sec = parseInt(time % 3600 % 60) < 10 ? '0' + parseInt(time % 3600 % 60) : parseInt(time % 3600 % 60)
+      return hour + ':' + min + ':' + sec
     },
     /** 提交按钮 */
     submitForm() {
