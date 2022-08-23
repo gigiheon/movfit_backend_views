@@ -48,6 +48,21 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="上架状态" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择"
+          clearable
+          size="small"
+        >
+          <el-option
+            v-for="dict in dict.type.gym_shelf_status"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <!-- <el-form-item label="活动id 预留字段" prop="activityId">
         <el-input
           v-model="queryParams.activityId"
@@ -135,6 +150,14 @@
       <el-table-column label="成就介绍en" align="center" prop="introduceEn" />
       <el-table-column label="成就名称" align="center" prop="title" />
       <el-table-column label="成就名称en" align="center" prop="titleEn" />
+      <el-table-column label="上架状态" align="center" prop="status">
+        <template slot-scope="scope">
+          <dict-tag
+            :options="dict.type.gym_shelf_status"
+            :value="scope.row.status"
+          />
+        </template>
+      </el-table-column>
       <el-table-column label="活动id" align="center" prop="activityId" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
@@ -213,6 +236,21 @@
         <el-form-item label="成就名称en" prop="titleEn">
           <el-input v-model="form.titleEn" placeholder="请输入成就名称en" />
         </el-form-item>
+         <el-form-item label="上架状态">
+          <el-select
+            v-model="form.status"
+            placeholder="请选择上架状态"
+            clearable
+            size="small"
+          >
+            <el-option
+              v-for="dict in dict.type.gym_shelf_status"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>
+        </el-form-item>
         <el-form-item label="活动id" prop="activityId">
           <el-input v-model="form.activityId" placeholder="请输入活动id" />
         </el-form-item>
@@ -231,6 +269,7 @@ import { listAccomplishment, getAccomplishment, delAccomplishment, addAccomplish
 export default {
   name: "Accomplishment",
   dicts: [
+    "gym_shelf_status",
     "gym_value_type",
     "gym_accomplishment_type"
   ],
@@ -268,6 +307,7 @@ export default {
         introduceEn: null,
         title: null,
         titleEn: null,
+        status: null,
         activityId: null
       },
       // 表单参数
@@ -308,6 +348,7 @@ export default {
         introduceEn: null,
         title: null,
         titleEn: null,
+        status: null,
         activityId: null
       };
       this.resetForm("form");
