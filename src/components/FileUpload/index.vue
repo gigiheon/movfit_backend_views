@@ -70,7 +70,7 @@ export default {
   data() {
     return {
       baseUrl: process.env.VUE_APP_BASE_IMAGE_API,
-      uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/uploadFile", // 上传的文件服务器地址
+      uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/asyncUploadFile", // 上传的文件服务器地址
       headers: {
         Authorization: "Bearer " + getToken(),
       },

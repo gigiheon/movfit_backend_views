@@ -33,11 +33,11 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="内容类型" prop="contextType">
+      <!-- <el-form-item label="内容类型" prop="contextType">
         <el-select v-model="queryParams.contextType" placeholder="请选择内容类型" clearable size="small">
           <el-option label="请选择字典生成" value="" />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -93,8 +93,29 @@
 
     <el-table v-loading="loading" :data="basicsRuleMiniHelpList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="编号" align="center" prop="id" />
       <el-table-column label="标题" align="center" prop="title" />
+      <el-table-column label="封面图" align="center" prop="cover">
+        <template slot-scope="scope">
+          <el-popover placement="top-start" trigger="click">
+            <!--trigger属性值：hover、click、focus 和 manual-->
+            <a
+              :href="scope.row.cover"
+              target="_blank"
+              title="查看最大化图片"
+            >
+              <img
+                :src="scope.row.cover"
+                style="width: 300px; height: 300px"
+              />
+            </a>
+            <img
+              slot="reference"
+              :src="scope.row.cover"
+              style="width: 50px; height: 50px; cursor: pointer"
+            />
+          </el-popover>
+        </template>
+      </el-table-column>
       <el-table-column label="问题类型" align="center" prop="ruleKey">
         <template slot-scope="scope">
           <dict-tag
@@ -107,7 +128,7 @@
       <el-table-column label="排序" align="center" prop="sort" />
       <!-- <el-table-column label="内容" align="center" prop="content" /> -->
       <el-table-column label="上线状态" align="center" prop="state" />
-      <el-table-column label="内容类型" align="center" prop="contextType" />
+      <!-- <el-table-column label="内容类型" align="center" prop="contextType" /> -->
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -145,6 +166,15 @@
         <el-form-item label="英文标题" prop="titleEn">
           <el-input v-model="form.titleEn" type="textarea" placeholder="请输入英文标题" />
         </el-form-item>
+        <el-form-item label="副标题" prop="subtitle">
+          <el-input v-model="form.subtitle" type="textarea" placeholder="请输入副标题" />
+        </el-form-item>
+        <el-form-item label="英文副标题" prop="subtitleEn">
+          <el-input v-model="form.subtitleEn" type="textarea" placeholder="请输入英文副标题" />
+        </el-form-item>
+        <el-form-item label="封面图" prop="cover">
+          <imageUpload v-model="form.cover" :limit="1" />
+        </el-form-item>
         <el-form-item label="问题类型" prop="ruleKey">
         <el-select
           v-model="form.ruleKey"
@@ -171,11 +201,11 @@
         <el-form-item label="上线状态" prop="state">
           <el-input v-model="form.state" placeholder="请输入上线状态" />
         </el-form-item>
-        <el-form-item label="内容类型" prop="contextType">
+        <!-- <el-form-item label="内容类型" prop="contextType">
           <el-select v-model="form.contextType" placeholder="请选择内容类型">
             <el-option label="请选择字典生成" value="" />
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
