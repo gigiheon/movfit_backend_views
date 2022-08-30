@@ -118,7 +118,7 @@
       </el-table-column>
       <el-table-column label="问题类型" align="center" prop="ruleKey">
         <template slot-scope="scope">
-          <dict-tag
+          <dict-taggit
             :options="dict.type.gym_question_type"
             :value="scope.row.ruleKey"
             
@@ -195,8 +195,11 @@
         <el-form-item label="内容">
           <editor v-model="form.content" :min-height="192"/>
         </el-form-item>
-         <el-form-item label="英文内容">
+        <el-form-item label="英文内容">
           <editor v-model="form.contentEn" :min-height="192"/>
+        </el-form-item>
+        <el-form-item label="回复关键字  以,分割">
+          <el-input v-model="form.replyKeyword" placeholder="请输入回复关键字" />
         </el-form-item>
         <el-form-item label="上线状态" prop="state">
           <el-input v-model="form.state" placeholder="请输入上线状态" />
