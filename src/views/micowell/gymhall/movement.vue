@@ -578,12 +578,6 @@ export default {
         introduceEn: [
           { required: true, message: "请输入动作英文介绍", trigger: "blur" }
         ],
-        benefit: [
-          { required: true, message: "请输入动作益处", trigger: "blur" }
-        ],
-        benefitEn: [
-          { required: true, message: "请输入动作英文益处", trigger: "blur" }
-        ],
         duration: [
           { required: true, message: "请输入动作时长", trigger: "blur" }
         ],

@@ -160,21 +160,6 @@
     <!-- 添加或修改便携式帮助中心对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" type="textarea" placeholder="请输入标题" />
-        </el-form-item>
-        <el-form-item label="英文标题" prop="titleEn">
-          <el-input v-model="form.titleEn" type="textarea" placeholder="请输入英文标题" />
-        </el-form-item>
-        <el-form-item label="副标题" prop="subtitle">
-          <el-input v-model="form.subtitle" type="textarea" placeholder="请输入副标题" />
-        </el-form-item>
-        <el-form-item label="英文副标题" prop="subtitleEn">
-          <el-input v-model="form.subtitleEn" type="textarea" placeholder="请输入英文副标题" />
-        </el-form-item>
-        <el-form-item label="封面图" prop="cover">
-          <imageUpload v-model="form.cover" :limit="1" />
-        </el-form-item>
         <el-form-item label="问题类型" prop="ruleKey">
         <el-select
           v-model="form.ruleKey"
@@ -189,26 +174,50 @@
           ></el-option>
         </el-select>
       </el-form-item>
-        <el-form-item label="排序" prop="sort">
+        <el-form-item label="标题" prop="title" v-if="form.ruleKey != 6">
+          <el-input v-model="form.title" type="textarea" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item label="英文标题" prop="titleEn" v-if="form.ruleKey != 6">
+          <el-input v-model="form.titleEn" type="textarea" placeholder="请输入英文标题" />
+        </el-form-item>
+        <el-form-item label="副标题" prop="subtitle" v-if="form.ruleKey != 6">
+          <el-input v-model="form.subtitle" type="textarea" placeholder="请输入副标题" />
+        </el-form-item>
+        <el-form-item label="英文副标题" prop="subtitleEn" v-if="form.ruleKey != 6">
+          <el-input v-model="form.subtitleEn" type="textarea" placeholder="请输入英文副标题" />
+        </el-form-item>
+        <el-form-item label="封面图" prop="cover">
+          <imageUpload v-model="form.cover" :limit="1" />
+        </el-form-item>
+        <el-form-item label="回复内容" prop="subtitle" v-if="form.ruleKey == 6">
+          <el-input v-model="form.content" type="textarea" placeholder="请输入回复内容" />
+        </el-form-item>
+        
+        <el-form-item label="排序" prop="sort" v-if="form.ruleKey != 6">
           <el-input v-model="form.sort" placeholder="请输入排序" />
         </el-form-item>
-        <el-form-item label="内容">
+        <el-form-item label="内容" v-if="form.ruleKey != 6">
           <editor v-model="form.content" :min-height="192"/>
         </el-form-item>
-        <el-form-item label="英文内容">
+        <el-form-item label="英文内容" v-if="form.ruleKey != 6">
           <editor v-model="form.contentEn" :min-height="192"/>
         </el-form-item>
-        <el-form-item label="回复关键字  以,分割">
+        <el-form-item label="回复关键字  以,分割" v-if="form.ruleKey == 6">
           <el-input v-model="form.replyKeyword" placeholder="请输入回复关键字" />
         </el-form-item>
         <el-form-item label="上线状态" prop="state">
           <el-input v-model="form.state" placeholder="请输入上线状态" />
         </el-form-item>
-        <!-- <el-form-item label="内容类型" prop="contextType">
+        <el-form-item label="内容类型" prop="contextType" v-if="form.ruleKey == 6">
           <el-select v-model="form.contextType" placeholder="请选择内容类型">
-            <el-option label="请选择字典生成" value="" />
+            <el-option
+            v-for="dict in dict.type.gym_data_type"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          ></el-option>
           </el-select>
-        </el-form-item> -->
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -224,7 +233,8 @@ import { listBasicsRuleMiniHelp, getBasicsRuleMiniHelp, delBasicsRuleMiniHelp, a
 export default {
   name: "BasicsRuleMiniHelp",
   dicts: [
-    "gym_question_type"
+    "gym_question_type",
+    "gym_data_type"
   ],
   data() {
     return {
@@ -263,6 +273,9 @@ export default {
       form: {},
       // 表单校验
       rules: {
+        ruleKey: [
+          { required: true, message: "请选择问题类型", trigger: "blur" }
+        ],
       }
     };
   },
