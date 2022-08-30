@@ -240,33 +240,18 @@
           <el-input v-model="form.sort" placeholder="请输入排序" />
         </el-form-item>
 
+        <el-form-item label="回复内容" prop="content2" v-show="form.ruleKey == '6'">
+          <el-input v-model="form.content2" placeholder="请输入回复内容" @input="changeinput"/>
+        </el-form-item>
+        <el-form-item label="英文回复内容" prop="contentEn2" v-show="form.ruleKey == '6'">
+          <el-input v-model="form.contentEn2" placeholder="请输入英文回复内容" @input="changeinput"/>
+        </el-form-item>
+
         <el-form-item label="内容" v-show="form.ruleKey != '6'">
           <editor v-model="form.content" :min-height="192" />
         </el-form-item>
-        <el-form-item
-          label="回复内容"
-          prop="content2"
-          v-show="form.ruleKey == '6'"
-        >
-          <el-input
-            v-model="form.content2"
-            type="textarea"
-            placeholder="请输入回复内容"
-          />
-        </el-form-item>
         <el-form-item label="英文内容" v-show="form.ruleKey != '6'">
           <editor v-model="form.contentEn" :min-height="192" />
-        </el-form-item>
-        <el-form-item
-          label="回复英文内容"
-          prop="contentEn2"
-          v-show="form.ruleKey == '6'"
-        >
-          <el-input
-            v-model="form.contentEn2"
-            type="textarea"
-            placeholder="请输入回复内容"
-          />
         </el-form-item>
         <el-form-item label="回复关键字  以,分割" v-show="form.ruleKey == '6'">
           <el-input
@@ -360,6 +345,11 @@ export default {
     this.getList();
   },
   methods: {
+    changeinput() {
+      // var a = this.form.content2;
+      // this.form.content2 = a;
+      this.$forceUpdate();
+    },
     /** 查询便携式帮助中心列表 */
     getList() {
       this.loading = true;
@@ -391,7 +381,7 @@ export default {
         cover: null,
         subtitle: null,
         subtitleEn: null,
-        replyKeyword: null,
+        replyKeyword: null
       };
 
       this.resetForm("form");
