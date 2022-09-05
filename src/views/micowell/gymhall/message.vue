@@ -135,7 +135,7 @@
     />
 
     <!-- 添加或修改体验馆消息中心对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
        <el-form-item label="体验馆" prop="ghId">
          <el-select v-model="form.ghId" placeholder="请选择体验馆" clearable size="small">

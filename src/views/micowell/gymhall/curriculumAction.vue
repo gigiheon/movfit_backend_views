@@ -220,7 +220,7 @@
     />
 
     <!-- 添加或修改课程动作对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="运动类型" prop="motionCategory">
           <el-select

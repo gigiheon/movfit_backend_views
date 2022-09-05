@@ -159,7 +159,7 @@
     />
 
     <!-- 添加或修改设备故障日志对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="设备编号" prop="nameKey">
           <el-input v-model="form.nameKey" placeholder="请输入设备编号" />

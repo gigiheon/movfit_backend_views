@@ -118,7 +118,7 @@
     />
 
     <!-- 添加或修改设备类别对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="分类名称" prop="iotName">
           <el-input v-model="form.iotName" placeholder="请输入分类名称" />

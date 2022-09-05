@@ -113,7 +113,7 @@
     />
 
     <!-- 添加或修改人体部位颜色值表对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="锻炼部位" prop="physicalPosition">
           <el-select

@@ -118,7 +118,7 @@
     />
 
     <!-- 添加或修改设备异常列表对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="异常类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择异常类型">

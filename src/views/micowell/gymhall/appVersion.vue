@@ -152,7 +152,7 @@
     />
 
     <!-- 添加或修改App版本对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body :close-on-click-modal = "false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="下载地址" prop="url">
           <el-input v-model="form.url" placeholder="请输入下载地址" />
