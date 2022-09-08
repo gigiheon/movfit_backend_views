@@ -163,8 +163,8 @@
         </el-form-item>
          <el-form-item label="输入类型">
           <el-select v-model="showTxt" placeholder="请选择输入类型">
-            <el-option label="普通文本" :value="false"></el-option>
-            <el-option label="自带html" :value="true"></el-option>
+            <el-option label="富文本" :value="false"></el-option>
+            <el-option label="普通文本" :value="true"></el-option>
           </el-select>
         </el-form-item>
          <el-form-item label="内容" v-if="showTxt">

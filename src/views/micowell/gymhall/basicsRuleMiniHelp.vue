@@ -236,6 +236,12 @@
         <el-form-item label="封面图" prop="cover">
           <imageUpload v-model="form.cover" :limit="1" />
         </el-form-item>
+         <el-form-item label="视频">
+          <videoUpload v-model="form.url" />
+        </el-form-item>
+        <el-form-item label="视频">
+          <videoUpload v-model="form.urlEn" />
+        </el-form-item>
         <el-form-item label="排序" prop="sort" v-show="form.ruleKey != '6'">
           <el-input v-model="form.sort" placeholder="请输入排序" />
         </el-form-item>
@@ -379,6 +385,8 @@ export default {
         state: null,
         contextType: null,
         cover: null,
+        url: null,
+        urlEn: null,
         subtitle: null,
         subtitleEn: null,
         replyKeyword: null
