@@ -418,6 +418,9 @@
             placeholder="请输入英文介绍"
           />
         </el-form-item>
+        <el-form-item label="条件" prop="basicConditions">
+          <el-input v-model="form.basicConditions" placeholder="请输入条件" />
+        </el-form-item>
         <el-form-item label="时长(秒)" prop="duration">
           <el-input v-model="form.duration" placeholder="请输入时长" />
         </el-form-item>
@@ -653,6 +656,7 @@ export default {
         benefitEn: null,
         status: "0",
         isVip: null,
+        basicConditions: null,
         createTime: null
       };
       this.resetForm("form");
