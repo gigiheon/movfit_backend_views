@@ -402,6 +402,12 @@
         <el-form-item label="英文视频">
           <videoUpload v-model="form.urlEn" />
         </el-form-item>
+        <el-form-item label="封面视频">
+          <videoUpload v-model="form.urlFace" />
+        </el-form-item>
+        <el-form-item label="英文封面视频">
+          <videoUpload v-model="form.urlFaceEn" />
+        </el-form-item>
         <el-form-item label="介绍" prop="introduce">
           <el-input
             type="textarea"
@@ -648,6 +654,8 @@ export default {
         titleEn: null,
         cover: null,
         url: null,
+        urlFace: null,
+        urlFaceEn: null,
         urlEn: null,
         introduce: null,
         introduceEn: null,
