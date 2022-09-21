@@ -91,7 +91,8 @@ export default {
       baseUrl: "http://img.onemicowell.com/",
       // uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片、视频服务器地址
       // uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/uploadDbMultipartFile", // 上传的文件服务器地址
-      uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/uploadDbMultipartFileCompression", // 上传的文件服务器地址
+      // uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/uploadDbMultipartFileCompression", // 上传的文件服务器地址
+      uploadFileUrl: process.env.VUE_APP_BASE_API + "/micowell/upload/asyncUploadFile", // 上传的文件服务器地址
       headers: {
         Authorization: "Bearer " + getToken(),
       },
