@@ -230,11 +230,23 @@
         <el-form-item label="成就介绍en" prop="introduceEn">
           <el-input v-model="form.introduceEn" placeholder="请输入成就介绍en" />
         </el-form-item>
+         <el-form-item label="成就介绍Jp" prop="introduceJp">
+          <el-input v-model="form.introduceJp" placeholder="请输入成就介绍Jp" />
+        </el-form-item>
+         <el-form-item label="成就介绍Kr" prop="introduceKr">
+          <el-input v-model="form.introduceKr" placeholder="请输入成就介绍Kr" />
+        </el-form-item>
         <el-form-item label="成就名称" prop="title">
           <el-input v-model="form.title" placeholder="请输入成就名称" />
         </el-form-item>
         <el-form-item label="成就名称en" prop="titleEn">
           <el-input v-model="form.titleEn" placeholder="请输入成就名称en" />
+        </el-form-item>
+        <el-form-item label="成就名称Jp" prop="titleJp">
+          <el-input v-model="form.titleJp" placeholder="请输入成就名称Jp" />
+        </el-form-item>
+        <el-form-item label="成就名称Kr" prop="titleKr">
+          <el-input v-model="form.titleKr" placeholder="请输入成就名称Kr" />
         </el-form-item>
          <el-form-item label="上架状态">
           <el-select
@@ -346,8 +358,12 @@ export default {
         level: null,
         introduce: null,
         introduceEn: null,
+        introduceJp: null,
+        introduceKr: null,
         title: null,
         titleEn: null,
+        titleJp: null,
+        titleKr: null,
         status: null,
         activityId: null
       };

@@ -99,7 +99,7 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="内容" align="center" prop="id" />
+      <!-- <el-table-column label="内容" align="center" prop="id" /> -->
       <el-table-column label="标题" align="center" prop="title" />
       <el-table-column label="规则key" align="center" prop="ruleKey" />
       <el-table-column label="排序" align="center" prop="sort" />
@@ -155,6 +155,20 @@
             placeholder="请输入内容"
           />
         </el-form-item>
+         <el-form-item label="日文标题" prop="titleJp">
+          <el-input
+            v-model="form.titleJp"
+            type="textarea"
+            placeholder="请输入内容"
+          />
+        </el-form-item>
+         <el-form-item label="韩文标题" prop="titleKr">
+          <el-input
+            v-model="form.titleKr"
+            type="textarea"
+            placeholder="请输入内容"
+          />
+        </el-form-item>
         <el-form-item label="规则key" prop="ruleKey">
           <el-input v-model="form.ruleKey" placeholder="请输入规则key" />
         </el-form-item>
@@ -178,7 +192,18 @@
         </el-form-item>
         <el-form-item label="英文内容" v-else>
           <editor v-model="form.contentEn" :min-height="192" />
-          
+        </el-form-item>
+        <el-form-item label="日文内容" v-if="showTxt">
+          <el-input v-model="form.contentJp" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="日文内容" v-else>
+          <editor v-model="form.contentJp" :min-height="192" />
+        </el-form-item>
+        <el-form-item label="韩文内容" v-if="showTxt">
+          <el-input v-model="form.contentKr" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="韩文内容" v-else>
+          <editor v-model="form.contentKr" :min-height="192" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -265,10 +290,14 @@ export default {
         id: null,
         title: null,
         titleEn: null,
+        titleJp: null,
+        titleKr: null,
         ruleKey: null,
         sort: null,
         content: null,
         contentEn: null,
+        contentJp: null,
+        contentKr: null
       };
       this.resetForm("form");
     },

@@ -138,6 +138,12 @@
         <el-form-item label="英文标题" prop="titleEn">
           <el-input v-model="form.titleEn" placeholder="请输入英文标题" />
         </el-form-item>
+        <el-form-item label="日文标题" prop="titleJp">
+          <el-input v-model="form.titleJp" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item label="韩文标题" prop="titleKr">
+          <el-input v-model="form.titleKr" placeholder="请输入标题" />
+        </el-form-item>
         <el-form-item label="颜色值" prop="color">
           <el-input v-model="form.color" placeholder="请输入颜色值" />
         </el-form-item>
@@ -219,6 +225,8 @@ export default {
         cId: null,
         title: null,
         titleEn: null,
+        titleJp: null,
+        titleKr: null,
         color: null,
         colorSel: null,
         physicalPosition: null,

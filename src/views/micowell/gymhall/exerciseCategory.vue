@@ -146,6 +146,12 @@
         <el-form-item label="类别英文名称" prop="categoryNameEn">
           <el-input v-model="form.categoryNameEn" placeholder="请输入类别英文名称" />
         </el-form-item>
+        <el-form-item label="类别日文名称" prop="categoryNameJp">
+          <el-input v-model="form.categoryNameJp" placeholder="请输入类别名称" />
+        </el-form-item>
+        <el-form-item label="类别韩文名称" prop="categoryNameKr">
+          <el-input v-model="form.categoryNameKr" placeholder="请输入类别名称" />
+        </el-form-item>
         <el-form-item label="锻炼事件" prop="categoryEvent">
           <el-select
             v-model="form.categoryEvent"
@@ -344,6 +350,8 @@ export default {
         id: null,
         categoryName: null,
         categoryNameEn: null,
+        categoryNameJp: null,
+        categoryNameKr: null,
         categoryAttribute: null,
         categoryType: null,
         categoryParid: null,

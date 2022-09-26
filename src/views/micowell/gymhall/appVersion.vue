@@ -1,24 +1,6 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="下载地址" prop="url">
-        <el-input
-          v-model="queryParams.url"
-          placeholder="请输入下载地址"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="appid" prop="appid">
-        <el-input
-          v-model="queryParams.appid"
-          placeholder="请输入appid"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="app版本号" prop="appversion">
         <el-input
           v-model="queryParams.appversion"
@@ -29,31 +11,15 @@
         />
       </el-form-item>
       <el-form-item label="app类型" prop="appType">
-        <el-select v-model="queryParams.appType" placeholder="请选择app类型 0：安卓 1：苹果" clearable size="small">
-          <el-option label="请选择字典生成" value="" />
+        <el-select v-model="queryParams.appType" placeholder="请选择app类型" clearable size="small">
+          <el-option label="安卓" value="0" />
+            <el-option label="苹果" value="1" />
+            <el-option label="硬件版本" value="2" />
         </el-select>
-      </el-form-item>
-      <el-form-item label="更新说明" prop="updateEscription">
-        <el-input
-          v-model="queryParams.updateEscription"
-          placeholder="请输入更新说明"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
       </el-form-item>
       <el-form-item label="更新标题" prop="updateTitle">
         <el-input
           v-model="queryParams.updateTitle"
-          placeholder="请输入更新标题"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="更新标题" prop="appCode">
-        <el-input
-          v-model="queryParams.appCode"
           placeholder="请输入更新标题"
           clearable
           size="small"
@@ -115,14 +81,17 @@
 
     <el-table v-loading="loading" :data="appVersionList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="更新标题" align="center" prop="id" />
-      <el-table-column label="下载地址" align="center" prop="url" />
-      <el-table-column label="appid" align="center" prop="appid" />
       <el-table-column label="app版本号" align="center" prop="appversion" />
-      <el-table-column label="app类型 0：安卓 1：苹果" align="center" prop="appType" />
-      <el-table-column label="更新说明" align="center" prop="updateEscription" />
       <el-table-column label="更新标题" align="center" prop="updateTitle" />
-      <el-table-column label="更新标题" align="center" prop="appCode" />
+      <el-table-column label="app类型" align="center" prop="appType" >
+        <template slot-scope="scope">
+        <span v-if="scope.row.appType == 0">安卓</span>
+        <span v-if="scope.row.appType == 1">苹果</span>
+        <span v-if="scope.row.appType == 2">硬件版本</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="更新说明" align="center" prop="updateEscription" />
+      <el-table-column label="下载地址" align="center" prop="url" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -165,7 +134,9 @@
         </el-form-item>
         <el-form-item label="app类型" prop="appType">
           <el-select v-model="form.appType" placeholder="请选择app类型">
-            <el-option label="请选择字典生成" value="" />
+            <el-option label="安卓" value="0" />
+            <el-option label="苹果" value="1" />
+            <el-option label="硬件版本" value="2" />
           </el-select>
         </el-form-item>
         <el-form-item label="更新说明" prop="updateEscription">
@@ -174,12 +145,26 @@
         <el-form-item label="更新英文说明" prop="updateEscriptionEn">
           <el-input v-model="form.updateEscriptionEn" placeholder="请输入更新说明" />
         </el-form-item>
+        <el-form-item label="更新日文说明" prop="updateEscriptionJp">
+          <el-input v-model="form.updateEscriptionJp" placeholder="请输入更新说明" />
+        </el-form-item>
+        <el-form-item label="更新韩文说明" prop="updateEscriptionKr">
+          <el-input v-model="form.updateEscriptionKr" placeholder="请输入更新说明" />
+        </el-form-item>
+        
         <el-form-item label="更新标题" prop="updateTitle">
           <el-input v-model="form.updateTitle" placeholder="请输入更新标题" />
         </el-form-item>
         <el-form-item label="更新英文标题" prop="updateTitleEn">
           <el-input v-model="form.updateTitleEn" placeholder="请输入更新标题" />
         </el-form-item>
+        <el-form-item label="更新日文标题" prop="updateTitleJp">
+          <el-input v-model="form.updateTitleJp" placeholder="请输入更新标题" />
+        </el-form-item>
+        <el-form-item label="更新韩文标题" prop="updateTitleKr">
+          <el-input v-model="form.updateTitleKr" placeholder="请输入更新标题" />
+        </el-form-item>
+        
         <el-form-item label="appCode" prop="appCode">
           <el-input v-model="form.appCode" placeholder="请输入appCode" />
         </el-form-item>
@@ -266,9 +251,13 @@ export default {
         appType: null,
         updateEscription: null,
         updateEscriptionEn: null,
+        updateEscriptionJp: null,
+        updateEscriptionKr: null,
         updateTime: null,
         updateTitle: null,
         updateTitleEn: null,
+        updateTitleJp: null,
+        updateTitleKr: null,
         appCode: null
       };
       this.resetForm("form");

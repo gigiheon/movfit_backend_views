@@ -81,7 +81,12 @@
     <el-table v-loading="loading" :data="deviceErrorList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <!-- <el-table-column label="异常表" align="center" prop="id" /> -->
-      <el-table-column label="异常类型" align="center" prop="type" />
+      <!-- <el-table-column label="异常类型" align="center" prop="type" >
+        <template slot-scope="scope">
+        <span v-if="scope.row.type == 0">自动恢复</span>
+        <span v-if="scope.row.type == 1">手动重启</span>
+        </template>
+      </el-table-column> -->
       <el-table-column label="异常名称" align="center" prop="name" />
       <!-- <el-table-column label="异常名称en" align="center" prop="nameEn" /> -->
       <el-table-column label="异常描述" align="center" prop="content" />
@@ -132,17 +137,35 @@
         <el-form-item label="异常名称en" prop="nameEn">
           <el-input v-model="form.nameEn" placeholder="请输入异常名称en" />
         </el-form-item>
+        <el-form-item label="异常名称jp" prop="nameJp">
+          <el-input v-model="form.nameJp" placeholder="请输入异常名称" />
+        </el-form-item>
+        <el-form-item label="异常名称Kr" prop="nameKr">
+          <el-input v-model="form.nameKr" placeholder="请输入异常名称" />
+        </el-form-item>
         <el-form-item label="异常描述">
           <el-input v-model="form.content" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="异常描述en" prop="contentEn">
           <el-input v-model="form.contentEn" type="textarea" placeholder="请输入内容" />
         </el-form-item>
+        <el-form-item label="异常描述jp" prop="contentJp">
+          <el-input v-model="form.contentJp" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="异常描述kr" prop="contentKr">
+          <el-input v-model="form.contentKr" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
         <el-form-item label="恢复手段" prop="recover">
           <el-input v-model="form.recover" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="恢复手段en" prop="recoverEn">
           <el-input v-model="form.recoverEn" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="恢复手段jp" prop="recoverJp">
+          <el-input v-model="form.recoverJp" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
+         <el-form-item label="恢复手段kr" prop="recoverKr">
+          <el-input v-model="form.recoverKr" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="错误编号" prop="errorId">
           <el-input v-model="form.errorId" placeholder="请输入错误编号" />
@@ -228,10 +251,16 @@ export default {
         type: null,
         name: null,
         nameEn: null,
+        nameJp: null,
+        nameKr: null,
         content: null,
         contentEn: null,
+        contentJp: null,
+        contentKr: null,
         recover: null,
         recoverEn: null,
+        recoverJp: null,
+        recoverKr: null,
         errorId: null
       };
       this.resetForm("form");

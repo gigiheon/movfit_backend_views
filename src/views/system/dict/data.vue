@@ -151,6 +151,12 @@
         <el-form-item label="数据英文标签" prop="dictLabelEn">
           <el-input v-model="form.dictLabelEn" placeholder="请输入数据英文标签" />
         </el-form-item>
+        <el-form-item label="数据日文标签" prop="dictLabelJp">
+          <el-input v-model="form.dictLabelJp" placeholder="请输入数据日文标签" />
+        </el-form-item>
+        <el-form-item label="数据韩文标签" prop="dictLabelKr">
+          <el-input v-model="form.dictLabelKr" placeholder="请输入数据韩文标签" />
+        </el-form-item>
         <el-form-item label="数据键值" prop="dictValue">
           <el-input v-model="form.dictValue" placeholder="请输入数据键值" />
         </el-form-item>
@@ -315,6 +321,8 @@ export default {
         dictCode: undefined,
         dictLabel: undefined,
         dictLabelEn: undefined,
+        dictLabelJp: undefined,
+        dictLabelKr: undefined,
         dictValue: undefined,
         cssClass: undefined,
         listClass: 'default',

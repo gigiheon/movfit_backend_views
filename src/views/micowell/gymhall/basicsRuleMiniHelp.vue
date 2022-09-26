@@ -212,6 +212,28 @@
           />
         </el-form-item>
         <el-form-item
+          label="日文标题"
+          prop="titleJp"
+          v-show="form.ruleKey != '6'"
+        >
+          <el-input
+            v-model="form.titleJp"
+            type="textarea"
+            placeholder="请输入标题"
+          />
+        </el-form-item>
+        <el-form-item
+          label="韩文标题"
+          prop="titleKr"
+          v-show="form.ruleKey != '6'"
+        >
+          <el-input
+            v-model="form.titleKr"
+            type="textarea"
+            placeholder="请输入标题"
+          />
+        </el-form-item>
+        <el-form-item
           label="副标题"
           prop="subtitle"
           v-show="form.ruleKey != '6'"
@@ -233,14 +255,42 @@
             placeholder="请输入英文副标题"
           />
         </el-form-item>
+        <el-form-item
+          label="日文副标题"
+          prop="subtitleJp"
+          v-show="form.ruleKey != '6'"
+        >
+          <el-input
+            v-model="form.subtitleJp"
+            type="textarea"
+            placeholder="请输入副标题"
+          />
+        </el-form-item>
+         <el-form-item
+          label="韩文副标题"
+          prop="subtitleKr"
+          v-show="form.ruleKey != '6'"
+        >
+          <el-input
+            v-model="form.subtitleKr"
+            type="textarea"
+            placeholder="请输入副标题"
+          />
+        </el-form-item>
         <el-form-item label="封面图" prop="cover">
           <imageUpload v-model="form.cover" :limit="1" />
         </el-form-item>
          <el-form-item label="视频">
           <videoUpload v-model="form.url" />
         </el-form-item>
-        <el-form-item label="视频">
+        <el-form-item label="英文视频">
           <videoUpload v-model="form.urlEn" />
+        </el-form-item>
+        <el-form-item label="日文视频">
+          <videoUpload v-model="form.urlJp" />
+        </el-form-item>
+        <el-form-item label="韩文视频">
+          <videoUpload v-model="form.urlKr" />
         </el-form-item>
         <el-form-item label="排序" prop="sort" v-show="form.ruleKey != '6'">
           <el-input v-model="form.sort" placeholder="请输入排序" />
@@ -258,6 +308,12 @@
         </el-form-item>
         <el-form-item label="英文内容" v-show="form.ruleKey != '6'">
           <editor v-model="form.contentEn" :min-height="192" />
+        </el-form-item>
+        <el-form-item label="日文内容" v-show="form.ruleKey != '6'">
+          <editor v-model="form.contentJp" :min-height="192" />
+        </el-form-item>
+        <el-form-item label="韩文内容" v-show="form.ruleKey != '6'">
+          <editor v-model="form.contentKr" :min-height="192" />
         </el-form-item>
         <el-form-item label="回复关键字  以,分割" v-show="form.ruleKey == '6'">
           <el-input

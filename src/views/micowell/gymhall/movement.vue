@@ -393,6 +393,12 @@
         <el-form-item label="英文标题" prop="titleEn">
           <el-input v-model="form.titleEn" placeholder="请输入英文标题" />
         </el-form-item>
+        <el-form-item label="日文标题" prop="titleJp">
+          <el-input v-model="form.titleJp" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item label="韩文标题" prop="titleKr">
+          <el-input v-model="form.titleKr" placeholder="请输入标题" />
+        </el-form-item>
         <el-form-item label="封面图" prop="cover">
           <imageUpload v-model="form.cover" :limit="1" />
         </el-form-item>
@@ -402,11 +408,23 @@
         <el-form-item label="英文视频">
           <videoUpload v-model="form.urlEn" />
         </el-form-item>
+         <el-form-item label="日文视频">
+          <videoUpload v-model="form.urlJp" />
+        </el-form-item>
+         <el-form-item label="韩文视频">
+          <videoUpload v-model="form.urlKr" />
+        </el-form-item>
         <el-form-item label="封面视频">
           <videoUpload v-model="form.urlFace" />
         </el-form-item>
         <el-form-item label="英文封面视频">
           <videoUpload v-model="form.urlFaceEn" />
+        </el-form-item>
+         <el-form-item label="日文封面视频">
+          <videoUpload v-model="form.urlFaceJp" />
+        </el-form-item>
+         <el-form-item label="韩文封面视频">
+          <videoUpload v-model="form.urlFaceKr" />
         </el-form-item>
         <el-form-item label="介绍" prop="introduce">
           <el-input
@@ -421,6 +439,22 @@
             type="textarea"
             :rows="5"
             v-model="form.introduceEn"
+            placeholder="请输入英文介绍"
+          />
+        </el-form-item>
+        <el-form-item label="日文介绍" prop="introduceJp">
+          <el-input
+            type="textarea"
+            :rows="5"
+            v-model="form.introduceJp"
+            placeholder="请输入介绍"
+          />
+        </el-form-item>
+        <el-form-item label="韩文介绍" prop="introduceKr">
+          <el-input
+            type="textarea"
+            :rows="5"
+            v-model="form.introduceKr"
             placeholder="请输入英文介绍"
           />
         </el-form-item>
@@ -444,6 +478,22 @@
             v-model="form.benefitEn"
             :rows="4"
             placeholder="请输入英文益处"
+          />
+        </el-form-item>
+        <el-form-item label="日文益处" prop="benefitJp">
+          <el-input
+            type="textarea"
+            v-model="form.benefitJp"
+            :rows="4"
+            placeholder="请输入益处"
+          />
+        </el-form-item>
+        <el-form-item label="韩文益处" prop="benefitKr">
+          <el-input
+            type="textarea"
+            v-model="form.benefitKr"
+            :rows="4"
+            placeholder="请输入益处"
           />
         </el-form-item>
         <el-form-item label="卡路里" prop="calorie">
@@ -652,16 +702,26 @@ export default {
         id: null,
         title: null,
         titleEn: null,
+        titleJp: null,
+        titleKr: null,
         cover: null,
         url: null,
         urlFace: null,
         urlFaceEn: null,
+        urlFaceJp: null,
+        urlFaceKr: null,
         urlEn: null,
+        urlJp: null,
+        urlKr: null,
         introduce: null,
         introduceEn: null,
+        introduceJp: null,
+        introduceKr: null,
         duration: null,
         benefit: null,
         benefitEn: null,
+        benefitJp: null,
+        benefitKr: null,
         status: "0",
         isVip: null,
         basicConditions: null,
