@@ -112,6 +112,7 @@
       <!-- <el-table-column label="设备表" align="center" prop="id" /> -->
       <el-table-column label="设备型号" align="center" prop="deviceId" />
       <el-table-column label="物理地址mac" align="center" prop="mac" />
+      <el-table-column label="条形码" align="center" prop="snCode" />
       <el-table-column label="蓝牙名称" align="center" prop="blueTooth" />
       <el-table-column label="生产时间" align="center" prop="produceTime" width="180">
         <template slot-scope="scope">
@@ -173,6 +174,9 @@
         </el-form-item>
         <el-form-item label="蓝牙名称" prop="blueTooth">
           <el-input v-model="form.blueTooth" placeholder="请输入蓝牙名称" />
+        </el-form-item>
+        <el-form-item label="SN码" prop="snCode">
+          <el-input v-model="form.snCode" placeholder="请输入SN码" />
         </el-form-item>
         <el-form-item label="生产时间" prop="produceTime">
           <el-date-picker clearable size="small"
@@ -243,6 +247,7 @@ export default {
         status: null,
         addTime: null,
         showType: null,
+        snCode: null,
         blueTooth: null
       },
       // 表单参数
@@ -295,6 +300,7 @@ export default {
         addTime: null,
         updateTime: null,
         showType: null,
+        snCode: null,
         blueTooth: null
       };
       this.resetForm("form");
