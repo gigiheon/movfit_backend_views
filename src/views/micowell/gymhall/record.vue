@@ -92,12 +92,12 @@
       <el-table-column label="电机1速度 rpm" align="center" prop="firstSpeed" />
       <el-table-column label="电机1电机功率 w" align="center" prop="firstPower" />
       <el-table-column label="电机1温度" align="center" prop="firstTemperature" />
-      <el-table-column label="电机1温度" align="center" prop="firstVoltage" />
+      <el-table-column label="电池电压" align="center" prop="firstVoltage" />
       <el-table-column label="电机2拉力 kg" align="center" prop="secondPull" />
       <el-table-column label="电机2速度 rpm" align="center" prop="secondSpeed" />
       <el-table-column label="电机2电机功率 w" align="center" prop="secondPower" />
       <el-table-column label="电机2温度" align="center" prop="secondTemperature" />
-      <el-table-column label="电机1温度" align="center" prop="secondVoltage" />
+      <!-- <el-table-column label="电机1温度" align="center" prop="secondVoltage" /> -->
       <el-table-column label="拉力差值 kg" align="center" prop="subPull" />
       <el-table-column label="测试时间 s" align="center" prop="testTime" />
       <el-table-column label="判断结果" align="center" prop="status" />
