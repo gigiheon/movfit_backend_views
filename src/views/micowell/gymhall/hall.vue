@@ -150,6 +150,17 @@
         </template>
       
       </el-table-column>
+      <el-table-column label="视频" align="center" prop="url">
+        <template slot-scope="scope">
+          <el-link
+            :href="baseImageUrl + scope.row.url"
+            :underline="false"
+            target="_blank"
+          >
+            <span class="el-icon-video-camera"> 观看 </span>
+          </el-link>
+        </template>
+      </el-table-column>
       <el-table-column label="店铺名称" align="center" prop="ghName" />
       <el-table-column label="地址" align="center" prop="address" />
       <el-table-column label="经度" align="center" prop="lng" />
@@ -317,6 +328,7 @@ export default {
         status: 0,
         image: null,
         icon: null,
+        url: null,
         showType: null
       };
       this.resetForm("form");
