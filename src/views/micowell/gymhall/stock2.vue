@@ -189,7 +189,15 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['gymhall:stock:edit']"
-          >入库/售出</el-button>
+          >入库</el-button>
+
+           <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-edit"
+            @click="handleSell(scope.row)"
+            v-hasPermi="['gymhall:stock:edit']"
+          >售出</el-button>
          
           <!-- <el-button
             size="mini"
@@ -263,7 +271,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="状态" prop="status">
-          <el-select v-model="form.status" placeholder="请选择状态" clearable>
+          <el-select v-model="form.status" placeholder="请选择状态" clearable disabled>
             <el-option
               v-for="dict in dict.type.gym_stock_type"
               :key="dict.value"
@@ -327,7 +335,6 @@
         <el-form-item
           label="备注"
           prop="detail"
-          v-show="(form.status != '0') & (form.status != null)"
         >
           <el-input v-model="form.detail" placeholder="请输入备注" />
         </el-form-item>
@@ -469,9 +476,22 @@ export default {
       const id = row.id || this.ids;
       getStock(id).then((response) => {
         this.form = response.data;
+        this.form.status = "0";
         this.open = true;
         this.edit = true;
         this.title = "修改库存";
+      });
+    },
+    /** 修改按钮操作 */
+    handleSell(row) {
+      this.reset();
+      const id = row.id || this.ids;
+      getStock(id).then((response) => {
+        this.form = response.data;
+        this.form.status = "2";
+        this.open = true;
+        this.edit = true;
+        this.title = "售出库存";
       });
     },
     /** 提交按钮 */

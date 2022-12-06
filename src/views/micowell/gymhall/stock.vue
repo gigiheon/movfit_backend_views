@@ -230,6 +230,7 @@
           v-model="form.status"
           placeholder="请选择状态"
           clearable
+          disabled
         >
           <el-option
             v-for="dict in dict.type.gym_stock_type"
@@ -422,6 +423,7 @@ export default {
       const id = row.id || this.ids
       getStock(id).then(response => {
         this.form = response.data;
+        this.form.status = "1";
         this.open = true;
         this.edit = true;
         this.title = "修改库存";
