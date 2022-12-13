@@ -123,6 +123,15 @@
         <el-form-item label="分类名称" prop="iotName">
           <el-input v-model="form.iotName" placeholder="请输入分类名称" />
         </el-form-item>
+        <el-form-item label="英文分类名称" prop="iotNameEn">
+          <el-input v-model="form.iotNameEn" placeholder="请输入英文分类名称" />
+        </el-form-item>
+        <el-form-item label="日文分类名称" prop="iotNameJp">
+          <el-input v-model="form.iotNameJp" placeholder="请输入日文分类名称" />
+        </el-form-item>
+        <el-form-item label="韩文分类名称" prop="iotNameKr">
+          <el-input v-model="form.iotNameKr" placeholder="请输入韩文分类名称" />
+        </el-form-item>
         <el-form-item label="封面图" prop="image">
           <imageUpload v-model="form.image" :limit="1" />
           <!-- physical_position -->
@@ -130,6 +139,21 @@
         <el-form-item label="描述" prop="iotDesc">
           <el-input 
             type="textarea" v-model="form.iotDesc" 
+            :rows="5" placeholder="请输入描述" />
+        </el-form-item>
+        <el-form-item label="英文描述" prop="iotDescEn">
+          <el-input 
+            type="textarea" v-model="form.iotDescEn" 
+            :rows="5" placeholder="请输入描述" />
+        </el-form-item>
+        <el-form-item label="日文描述" prop="iotDescJp">
+          <el-input 
+            type="textarea" v-model="form.iotDescJp" 
+            :rows="5" placeholder="请输入描述" />
+        </el-form-item>
+        <el-form-item label="韩文描述" prop="iotDescKr">
+          <el-input 
+            type="textarea" v-model="form.iotDescKr" 
             :rows="5" placeholder="请输入描述" />
         </el-form-item>
       </el-form>
@@ -206,7 +230,13 @@ export default {
       this.form = {
         iotCategoryId: null,
         iotName: null,
+        iotNameEn: null,
+        iotNameKr: null,
+        iotNameJp: null,
         iotDesc: null,
+        iotDescEn: null,
+        iotDescKr: null,
+        iotDescJp: null,
         createTime: null
       };
       this.resetForm("form");

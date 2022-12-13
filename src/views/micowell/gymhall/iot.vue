@@ -179,6 +179,15 @@
         <el-form-item label="设备名称" prop="deviceName">
           <el-input v-model="form.deviceName" placeholder="请输入设备名称" />
         </el-form-item>
+         <el-form-item label="英文名称" prop="deviceNameEn">
+          <el-input v-model="form.deviceNameEn" placeholder="请输入设备名称" />
+        </el-form-item>
+         <el-form-item label="日文名称" prop="deviceNameJp">
+          <el-input v-model="form.deviceNameJp" placeholder="请输入设备名称" />
+        </el-form-item>
+         <el-form-item label="韩文名称" prop="deviceNameKr">
+          <el-input v-model="form.deviceNameKr" placeholder="请输入设备名称" />
+        </el-form-item>
        <el-form-item label="体验馆" prop="ghId">
           <el-select v-model="form.ghId" placeholder="请选择体验馆" clearable size="small">
           <el-option
@@ -354,6 +363,9 @@ export default {
         ghId: null,
         nameKey: null,
         deviceName: null,
+        deviceNameEn: null,
+        deviceNameJp: null,
+        deviceNameKr: null,
         iotCategoryId: null,
         lng: null,
         lat: null,
