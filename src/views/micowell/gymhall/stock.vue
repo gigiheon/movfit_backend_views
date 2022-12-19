@@ -243,7 +243,7 @@
         <el-form-item label="商品名称" prop="name" >
           <el-select
           v-model="form.name"
-          placeholder="请选择状态"
+          placeholder="请选择商品"
           clearable
         >
           <el-option
