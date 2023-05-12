@@ -28,6 +28,51 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="sn" prop="snCode">
+        <el-input
+          v-model="queryParams.snCode"
+          placeholder="请输入sn"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="长线电机" prop="omachinerySn">
+        <el-input
+          v-model="queryParams.omachinerySn"
+          placeholder="请输入长线电机"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="短线电机" prop="tmachinerySn">
+        <el-input
+          v-model="queryParams.tmachinerySn"
+          placeholder="请输入短线电机"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="电路板序列号" prop="circuitBoardSn">
+        <el-input
+          v-model="queryParams.circuitBoardSn"
+          placeholder="请输入电路板序列号"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="电池序列号" prop="batterySn">
+        <el-input
+          v-model="queryParams.batterySn"
+          placeholder="请输入电池序列号"
+          clearable
+          size="small"
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="开始时间" prop="produceStartTime">
         <el-date-picker clearable size="small"
           v-model="queryParams.produceStartTime"
@@ -114,6 +159,10 @@
       <el-table-column label="物理地址mac" align="center" prop="mac" />
       <el-table-column label="条形码" align="center" prop="snCode" />
       <el-table-column label="蓝牙名称" align="center" prop="blueTooth" />
+      <el-table-column label="长线电机" align="center" prop="omachinerySn" />
+        <el-table-column label="短线电机" align="center" prop="tmachinerySn" />
+      <el-table-column label="电池序列号" align="center" prop="batterySn" />
+      <el-table-column label="电路板" align="center" prop="circuitBoardSn" />
       <el-table-column label="生产时间" align="center" prop="produceTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.produceTime, '{y}-{m}-{d}') }}</span>
@@ -143,7 +192,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -178,6 +227,18 @@
         <el-form-item label="SN码" prop="snCode">
           <el-input v-model="form.snCode" placeholder="请输入SN码" />
         </el-form-item>
+        <el-form-item label="长线电机" prop="snCode">
+          <el-input v-model="form.omachinerySn" placeholder="请输入长线电机" />
+        </el-form-item>
+        <el-form-item label="短线电机" prop="snCode">
+          <el-input v-model="form.tmachinerySn" placeholder="请输入短线电机码" />
+        </el-form-item>
+        <el-form-item label="电池序列号" prop="snCode">
+          <el-input v-model="form.batterySn" placeholder="请输入电池序列号" />
+        </el-form-item>
+       <el-form-item label="电路板序列号" prop="snCode">
+         <el-input v-model="form.circuitBoardSn" placeholder="请输入电路板序列号" />
+       </el-form-item>
         <el-form-item label="生产时间" prop="produceTime">
           <el-date-picker clearable size="small"
             v-model="form.produceTime"
@@ -244,6 +305,10 @@ export default {
         produceTime: null,
         produceEndTime: null,
         produceStartTime: null,
+        batterySn: null,
+        circuitBoardSn: null,
+        omachinerySn: null,
+        tmachinerySn: null,
         status: null,
         addTime: null,
         showType: null,
